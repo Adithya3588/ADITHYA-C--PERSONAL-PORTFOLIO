@@ -3,6 +3,7 @@ import { Navigation } from './Navigation';
 import { Hero } from './sections/Hero';
 import { About } from './sections/About';
 import { Projects } from './sections/Projects';
+import { ResearchWorks } from './sections/ResearchWorks';
 import { Achievements } from './sections/Achievements';
 import { Contact } from './sections/Contact';
 
@@ -11,7 +12,7 @@ export const Portfolio = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['hero', 'about', 'projects', 'achievements', 'contact'];
+      const sections = ['hero', 'about', 'projects', 'research', 'achievements', 'contact'];
       const scrollPosition = window.scrollY + 100;
 
       for (const section of sections) {
@@ -45,6 +46,7 @@ export const Portfolio = () => {
         <Hero onSectionChange={handleSectionChange} />
         <About />
         <Projects />
+        <ResearchWorks />
         <Achievements />
         <Contact />
       </main>

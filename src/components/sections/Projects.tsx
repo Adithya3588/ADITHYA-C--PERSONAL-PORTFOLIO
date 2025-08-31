@@ -7,6 +7,20 @@ import { ExternalLink, Github, Calendar } from 'lucide-react';
 export const Projects = () => {
   const projects = [
     {
+      title: "ASTRA (AI Powered Chatbot)",
+      period: "Jan 2025 - Feb 2025", 
+      description: "Astra is an innovative chatbot that leverages the power of artificial intelligence to provide users with a conversational interface. Built using the Gemini API, Astra's core functionality is driven by cutting-edge natural language processing (NLP) capabilities.",
+      technologies: ["Gemini API", "HTML5", "CSS", "JavaScript", "AI", "NLP"],
+      category: "AI Chatbot Application",
+      features: [
+        "Intelligent context-aware conversations",
+        "User-friendly sleek interface", 
+        "Gemini API integration for NLP",
+        "Dynamic functionality and interactivity",
+        "Precision in query responses"
+      ]
+    },
+    {
       title: "Whisper Wall",
       period: "Jul 2025 - Aug 2025",
       description: "Developed anonymous communication platform with advanced moderation capabilities. Implemented unique login system using 4-digit code combined with date of birth. Utilized Firestore real-time database and integrated Gemini API chatbot.",
@@ -150,9 +164,10 @@ export const Projects = () => {
                     >
                       <div className="w-full h-64 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 card-3d flex items-center justify-center">
                         <div className="text-6xl opacity-50">
-                          {index === 0 && "💬"}
-                          {index === 1 && "🏥"}
-                          {index === 2 && "🎓"}
+                          {index === 0 && "🤖"}
+                          {index === 1 && "💬"}
+                          {index === 2 && "🏥"}
+                          {index === 3 && "🎓"}
                         </div>
                       </div>
                       

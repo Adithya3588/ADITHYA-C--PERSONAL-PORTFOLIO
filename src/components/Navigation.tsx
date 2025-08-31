@@ -46,7 +46,8 @@ EXPERIENCE:
 - CHR Solutions - Project Intern (Jul 2025 - Aug 2025)
 
 PROJECTS:
-1. Whisper Wall - Anonymous communication platform (React, Vite, Node.js, Socket.io, Firebase, Gemini API)
+1. ASTRA(AI Powered Chatbot) - AI-driven conversational interface with Gemini API (HTML5, CSS, JavaScript, Gemini API)
+2. Whisper Wall - Anonymous communication platform (React, Vite, Node.js, Socket.io, Firebase, Gemini API)
 2. WellGlimpse - Health risk prediction application (Flask, Scikit-learn, React, Node.js, MongoDB, Firebase)
 3. Amiverse - Inclusive learning platform for children with cognitive disabilities (React, Node.js, Firebase, Google Voice API, Vercel)
 
@@ -85,6 +86,7 @@ ORGANIZATIONS & VOLUNTEERING:
     { id: 'hero', label: 'Home', icon: Home },
     { id: 'about', label: 'About', icon: User },
     { id: 'projects', label: 'Projects', icon: Briefcase },
+    { id: 'research', label: 'Research Works', icon: Briefcase },
     { id: 'achievements', label: 'Achievements', icon: Award },
     { id: 'contact', label: 'Contact', icon: Phone },
   ];
@@ -98,16 +100,16 @@ ORGANIZATIONS & VOLUNTEERING:
       }`}
     >
       <div className="container mx-auto px-4 py-4">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="font-display text-2xl font-bold gradient-text"
+            className="font-display text-xl sm:text-2xl font-bold gradient-text"
           >
             Adithya C
           </motion.div>
 
-          <div className="hidden md:flex items-center space-x-1">
+          <div className="hidden lg:flex items-center space-x-1">
             {navItems.map((item) => {
               const Icon = item.icon;
               return (
@@ -116,23 +118,40 @@ ORGANIZATIONS & VOLUNTEERING:
                   variant={activeSection === item.id ? 'default' : 'ghost'}
                   size="sm"
                   onClick={() => onSectionChange(item.id)}
-                  className="btn-3d flex items-center gap-2"
+                  className="btn-3d flex items-center gap-2 text-sm"
                 >
                   <Icon className="w-4 h-4" />
-                  {item.label}
+                  <span className="hidden xl:inline">{item.label}</span>
                 </Button>
               );
             })}
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex lg:hidden items-center space-x-1 overflow-x-auto">
+            {navItems.slice(0, 4).map((item) => {
+              const Icon = item.icon;
+              return (
+                <Button
+                  key={item.id}
+                  variant={activeSection === item.id ? 'default' : 'ghost'}
+                  size="sm"
+                  onClick={() => onSectionChange(item.id)}
+                  className="btn-3d flex-shrink-0"
+                >
+                  <Icon className="w-4 h-4" />
+                </Button>
+              );
+            })}
+          </div>
+
+          <div className="flex items-center gap-1 sm:gap-2">
             <Button
               onClick={downloadResume}
-              className="btn-3d glow-hover"
+              className="btn-3d glow-hover text-xs sm:text-sm"
               size="sm"
             >
-              <Download className="w-4 h-4 mr-2" />
-              Resume
+              <Download className="w-4 h-4 sm:mr-2" />
+              <span className="hidden sm:inline">Resume</span>
             </Button>
             
             <Button

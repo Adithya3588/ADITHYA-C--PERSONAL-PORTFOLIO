@@ -2,12 +2,31 @@ import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { ArrowDown, Github, Linkedin, Mail, ExternalLink } from 'lucide-react';
 import { Scene3D } from '../3d/Scene3D';
+import { useState, useEffect } from 'react';
+import adithyaPhoto from '@/assets/adithya-photo.png';
 
 interface HeroProps {
   onSectionChange: (section: string) => void;
 }
 
 export const Hero = ({ onSectionChange }: HeroProps) => {
+  const [titleIndex, setTitleIndex] = useState(0);
+  const titles = [
+    'Full Stack Developer',
+    'React Specialist', 
+    'AI Enthusiast',
+    'Blazor Expert',
+    'Problem Solver',
+    'Tech Innovator'
+  ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTitleIndex((prev) => (prev + 1) % titles.length);
+    }, 2000);
+    return () => clearInterval(interval);
+  }, []);
+
   const scrollToSection = (sectionId: string) => {
     onSectionChange(sectionId);
     const element = document.getElementById(sectionId);
@@ -22,13 +41,13 @@ export const Hero = ({ onSectionChange }: HeroProps) => {
       <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/10" />
       
       <div className="container mx-auto px-4 z-10">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
+        <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
           {/* Left Column - Text Content */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-center md:text-left"
+            className="text-center md:text-left order-2 md:order-1"
           >
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -43,25 +62,33 @@ export const Hero = ({ onSectionChange }: HeroProps) => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
-              className="font-display text-6xl md:text-7xl font-bold mb-6 gradient-text"
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6"
+              style={{ 
+                background: 'linear-gradient(135deg, #e11d48, #f59e0b)', 
+                backgroundClip: 'text', 
+                WebkitBackgroundClip: 'text', 
+                color: 'transparent' 
+              }}
             >
               Adithya C
             </motion.h1>
             
             <motion.h2
+              key={titleIndex}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-              className="text-2xl md:text-3xl font-semibold text-muted-foreground mb-6"
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.5 }}
+              className="text-xl sm:text-2xl md:text-3xl font-semibold text-muted-foreground mb-6 h-12 flex items-center justify-center md:justify-start"
             >
-              Full Stack Developer
+              {titles[titleIndex]}
             </motion.h2>
             
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.8 }}
-              className="text-lg text-muted-foreground mb-8 max-w-2xl"
+              className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl"
             >
               JLPT N5 Qualified • Blazor Enthusiast • Developing Robust Solutions
               <br />
@@ -72,11 +99,11 @@ export const Hero = ({ onSectionChange }: HeroProps) => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1 }}
-              className="flex flex-wrap gap-4 justify-center md:justify-start mb-8"
+              className="flex flex-wrap gap-3 sm:gap-4 justify-center md:justify-start mb-8"
             >
               <Button
                 onClick={() => scrollToSection('projects')}
-                className="btn-3d glow-hover px-8 py-3 text-lg"
+                className="btn-3d glow-hover px-6 sm:px-8 py-3 text-base sm:text-lg"
               >
                 View Projects
                 <ExternalLink className="w-5 h-5 ml-2" />
@@ -85,7 +112,7 @@ export const Hero = ({ onSectionChange }: HeroProps) => {
               <Button
                 variant="outline"
                 onClick={() => scrollToSection('contact')}
-                className="btn-3d px-8 py-3 text-lg"
+                className="btn-3d px-6 sm:px-8 py-3 text-base sm:text-lg"
               >
                 Contact Me
                 <Mail className="w-5 h-5 ml-2" />
@@ -127,22 +154,25 @@ export const Hero = ({ onSectionChange }: HeroProps) => {
             </motion.div>
           </motion.div>
 
-          {/* Right Column - Profile Photo Placeholder */}
+          {/* Right Column - Profile Photo */}
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="flex justify-center"
+            className="flex justify-center order-1 md:order-2"
           >
             <div className="relative">
               <motion.div
-                className="w-80 h-80 rounded-full bg-gradient-to-br from-primary/20 to-accent/20 card-3d flex items-center justify-center"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                className="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full overflow-hidden card-3d"
+                whileHover={{ scale: 1.05 }}
+                transition={{ duration: 0.3 }}
               >
-                <div className="w-72 h-72 rounded-full bg-gradient-to-br from-accent/30 to-primary/30 flex items-center justify-center">
-                  <div className="text-6xl font-bold text-primary/60">AC</div>
-                </div>
+                <img 
+                  src={adithyaPhoto} 
+                  alt="Adithya C" 
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/20 via-transparent to-transparent" />
               </motion.div>
               
               {/* Floating Elements */}
