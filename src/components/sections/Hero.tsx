@@ -1,0 +1,187 @@
+import { motion } from 'framer-motion';
+import { Button } from '@/components/ui/button';
+import { ArrowDown, Github, Linkedin, Mail, ExternalLink } from 'lucide-react';
+import { Scene3D } from '../3d/Scene3D';
+
+interface HeroProps {
+  onSectionChange: (section: string) => void;
+}
+
+export const Hero = ({ onSectionChange }: HeroProps) => {
+  const scrollToSection = (sectionId: string) => {
+    onSectionChange(sectionId);
+    const element = document.getElementById(sectionId);
+    element?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  return (
+    <section id="hero" className="min-h-screen relative flex items-center justify-center overflow-hidden">
+      <Scene3D />
+      
+      {/* Gradient Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/10" />
+      
+      <div className="container mx-auto px-4 z-10">
+        <div className="grid md:grid-cols-2 gap-12 items-center">
+          {/* Left Column - Text Content */}
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+            className="text-center md:text-left"
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              className="text-accent font-semibold mb-4 text-lg"
+            >
+              Hello, I'm
+            </motion.div>
+            
+            <motion.h1
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 }}
+              className="font-display text-6xl md:text-7xl font-bold mb-6 gradient-text"
+            >
+              Adithya C
+            </motion.h1>
+            
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6 }}
+              className="text-2xl md:text-3xl font-semibold text-muted-foreground mb-6"
+            >
+              Full Stack Developer
+            </motion.h2>
+            
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.8 }}
+              className="text-lg text-muted-foreground mb-8 max-w-2xl"
+            >
+              JLPT N5 Qualified • Blazor Enthusiast • Developing Robust Solutions
+              <br />
+              Specializing in React, Node.js, and cutting-edge web technologies.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1 }}
+              className="flex flex-wrap gap-4 justify-center md:justify-start mb-8"
+            >
+              <Button
+                onClick={() => scrollToSection('projects')}
+                className="btn-3d glow-hover px-8 py-3 text-lg"
+              >
+                View Projects
+                <ExternalLink className="w-5 h-5 ml-2" />
+              </Button>
+              
+              <Button
+                variant="outline"
+                onClick={() => scrollToSection('contact')}
+                className="btn-3d px-8 py-3 text-lg"
+              >
+                Contact Me
+                <Mail className="w-5 h-5 ml-2" />
+              </Button>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.2 }}
+              className="flex gap-4 justify-center md:justify-start"
+            >
+              <Button
+                variant="ghost"
+                size="icon"
+                className="btn-3d w-12 h-12 rounded-full"
+                onClick={() => window.open('https://github.com/Adithya858B', '_blank')}
+              >
+                <Github className="w-6 h-6" />
+              </Button>
+              
+              <Button
+                variant="ghost"
+                size="icon"
+                className="btn-3d w-12 h-12 rounded-full"
+                onClick={() => window.open('https://linkedin.com/in/adithya-c-87117328Ø', '_blank')}
+              >
+                <Linkedin className="w-6 h-6" />
+              </Button>
+              
+              <Button
+                variant="ghost"
+                size="icon"
+                className="btn-3d w-12 h-12 rounded-full"
+                onClick={() => window.open('mailto:adithyac110@gmail.com', '_blank')}
+              >
+                <Mail className="w-6 h-6" />
+              </Button>
+            </motion.div>
+          </motion.div>
+
+          {/* Right Column - Profile Photo Placeholder */}
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="flex justify-center"
+          >
+            <div className="relative">
+              <motion.div
+                className="w-80 h-80 rounded-full bg-gradient-to-br from-primary/20 to-accent/20 card-3d flex items-center justify-center"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+              >
+                <div className="w-72 h-72 rounded-full bg-gradient-to-br from-accent/30 to-primary/30 flex items-center justify-center">
+                  <div className="text-6xl font-bold text-primary/60">AC</div>
+                </div>
+              </motion.div>
+              
+              {/* Floating Elements */}
+              <motion.div
+                className="absolute -top-4 -right-4 w-16 h-16 rounded-full bg-gradient-to-br from-accent to-accent-glow card-3d flex items-center justify-center"
+                animate={{ y: [-10, 10, -10] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <span className="text-white font-bold">JS</span>
+              </motion.div>
+              
+              <motion.div
+                className="absolute -bottom-6 -left-6 w-20 h-20 rounded-full bg-gradient-to-br from-primary to-primary-glow card-3d flex items-center justify-center"
+                animate={{ y: [10, -10, 10] }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+              >
+                <span className="text-white font-bold">⚛️</span>
+              </motion.div>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Scroll Indicator */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1.5 }}
+        className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
+      >
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={() => scrollToSection('about')}
+          className="animate-bounce"
+        >
+          <ArrowDown className="w-6 h-6" />
+        </Button>
+      </motion.div>
+    </section>
+  );
+};
