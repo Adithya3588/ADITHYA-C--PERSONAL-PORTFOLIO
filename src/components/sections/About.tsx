@@ -6,7 +6,7 @@ import { GraduationCap, MapPin, Calendar, Code, Database, Globe, Smartphone } fr
 export const About = () => {
   const education = [
     {
-      institution: "Mangalore College of Engineering and Management",
+      institution: "Sahyadri College of Engineering and Management, Mangalore, Karnataka",
       degree: "B.E. in Computer Science and Engineering",
       cgpa: "8.15",
       location: "Mangalore, Karnataka",
@@ -58,10 +58,7 @@ export const About = () => {
             About Me
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-           Im a dedicated Computer Science undergraduate at Sahyadri College of Engineering & Management, expected to graduate in May 2027. As a Project Intern at CHR Solutions, Adithya contributed to the development of client-side web applications using Blazor and WebAssembly, focusing on delivering fast, scalable, and maintainable solutions tailored to real-world needs.
-With hands-on experience in technologies such as Flask, Socket.io, and Firebase, Adithya is passionate about exploring cutting-edge web frameworks and advancing modern development practices. Their multilingual proficiency in Malayalam, English, and Hindi supports effective communication and collaboration across diverse teams.
-Demonstrating a global mindset, Adithya successfully passed the JLPT N5 exam with a score of 117/180 on July 6, 2025, reflecting a growing interest in cross-cultural engagement and international collaboration.
-Driven by curiosity and a commitment to innovation, Adithya continues to deepen their expertise in emerging technologies, aiming to build inclusive, high-impact solutions that shape the future of web development.
+          I'm a dedicated Computer Science undergraduate at Sahyadri College of Engineering & Management, graduating in May 2027. As a Project Intern at CHR Solutions, I developed fast, scalable web applications using Blazor and WebAssembly. With hands-on experience in Flask, Socket.io, and Firebase, I'm passionate about modern web frameworks and inclusive development. Multilingual in Malayalam, English, and Hindi, I thrive in diverse teams. I also passed the JLPT N5 exam, reflecting my interest in cross-cultural collaboration. Driven by curiosity and innovation, I aim to build impactful, accessible solutions for the future of web development.
 
 
 
