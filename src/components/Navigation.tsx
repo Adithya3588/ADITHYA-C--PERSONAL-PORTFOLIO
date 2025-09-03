@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
 import { Home, User, Briefcase, Award, Phone, Download, Moon, Sun } from 'lucide-react';
+import resumePDF from '../assets/my_resume (2).pdf';
 
 interface NavigationProps {
   activeSection: string;
@@ -26,60 +27,20 @@ export const Navigation = ({ activeSection, onSectionChange }: NavigationProps) 
   };
 
   const downloadResume = () => {
-    // Create a downloadable resume file
-    const resumeContent = `
-ADITHYA C
-Full Stack Developer
-Kannur, Kerala, India 670005
-
-Contact:
-Phone: +91 7012540062
-Email: adithyac110@gmail.com
-LinkedIn: linkedin.com/in/adithya-c-87117328Ø
-GitHub: github.com/Adithya858B
-
-EDUCATION:
-- Mangalore College of Engineering and Management (B.E. in Computer Science and Engineering)
-- St. Michaels Anglo Indian Higher Secondary School
-
-EXPERIENCE:
-- CHR Solutions - Project Intern (Jul 2025 - Aug 2025)
-
-PROJECTS:
-1. ASTRA(AI Powered Chatbot) - AI-driven conversational interface with Gemini API (HTML5, CSS, JavaScript, Gemini API)
-2. Whisper Wall - Anonymous communication platform (React, Vite, Node.js, Socket.io, Firebase, Gemini API)
-2. WellGlimpse - Health risk prediction application (Flask, Scikit-learn, React, Node.js, MongoDB, Firebase)
-3. Amiverse - Inclusive learning platform for children with cognitive disabilities (React, Node.js, Firebase, Google Voice API, Vercel)
-
-TECHNICAL SKILLS:
-Programming Languages: C, C++, Java, Python, SQL, JavaScript
-Frameworks & Technologies: React, Node.js, Express.js, Flask, MongoDB, Firebase, Socket.io, Scikit-learn, Laravel
-Developer Tools: Git, VS Code, Eclipse, IntelliJ IDEA, PyCharm, Jupyter, VMware, Vercel, Render
-Operating Systems: Windows, macOS, Linux
-
-ACHIEVEMENTS:
-- JLPT N5 Qualified (117/180) - Japanese Language Proficiency Test
-- Finalist in SIH'24 Smart India Hackathon - Developed solution for soldiers and families
-- Recipient of Accenture Innovation Challenge - Recognized for innovative project idea
-- Participated in Production Hackathon Techletics Competition - Line-follower bot race
-- Samsung Solve for Tomorrow Hackathon - Contributed to social innovation in health sector
-- Sahrdaya 2025 Hackathon (Ajira, Mangalore) - Built home automation system
-
-ORGANIZATIONS & VOLUNTEERING:
-- Innovation Ambassador, MoE Innovation Cell (Jul 2025 - Aug 2025)
-- Webmaster, IEEE ComSoc (Mar 2025 - Present)
-- NSS Volunteer (2021 - 2025)
-    `;
-
-    const blob = new Blob([resumeContent], { type: 'text/plain' });
-    const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = url;
-    a.download = 'Adithya_C_Resume.txt';
+    a.href = resumePDF;
+    a.download = 'Adithya_C_Resume.pdf';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+  };
+
+  const handleNavClick = (sectionId: string) => {
+    onSectionChange(sectionId);
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   const navItems = [
@@ -117,7 +78,7 @@ ORGANIZATIONS & VOLUNTEERING:
                   key={item.id}
                   variant={activeSection === item.id ? 'default' : 'ghost'}
                   size="sm"
-                  onClick={() => onSectionChange(item.id)}
+                  onClick={() => handleNavClick(item.id)}
                   className="btn-3d flex items-center gap-2 text-sm"
                 >
                   <Icon className="w-4 h-4" />
@@ -135,7 +96,7 @@ ORGANIZATIONS & VOLUNTEERING:
                   key={item.id}
                   variant={activeSection === item.id ? 'default' : 'ghost'}
                   size="sm"
-                  onClick={() => onSectionChange(item.id)}
+                  onClick={() => handleNavClick(item.id)}
                   className="btn-3d flex-shrink-0"
                 >
                   <Icon className="w-4 h-4" />

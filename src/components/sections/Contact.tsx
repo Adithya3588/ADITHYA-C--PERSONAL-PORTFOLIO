@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
-import { Mail, Phone, MapPin, Send, Github, Linkedin, ExternalLink } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, Github, Linkedin } from 'lucide-react';
 
 export const Contact = () => {
   const [formData, setFormData] = useState({
@@ -16,19 +16,27 @@ export const Contact = () => {
     message: ''
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
-    // Create mailto link with form data
-    const mailtoLink = `mailto:adithyac110@gmail.com?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-    )}`;
-    
-    window.location.href = mailtoLink;
-    toast.success('Opening email client with your message!');
-    
-    // Reset form
-    setFormData({ name: '', email: '', subject: '', message: '' });
+
+    try {
+      const response = await fetch("https://formspree.io/f/xvgbreqn", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(formData)
+      });
+
+      if (response.ok) {
+        toast.success("Message sent successfully!");
+        setFormData({ name: '', email: '', subject: '', message: '' });
+      } else {
+        toast.error("Failed to send message. Please try again.");
+      }
+    } catch (error) {
+      toast.error("Something went wrong. Please try again later.");
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -48,8 +56,8 @@ export const Contact = () => {
     {
       icon: Mail,
       label: 'Email',
-      value: 'adithyac110@gmail.com',
-      href: 'mailto:adithyac110@gmail.com'
+      value: 'cadithya110.com',
+      href: 'mailto:cadithya110.com'
     },
     {
       icon: MapPin,
@@ -63,7 +71,7 @@ export const Contact = () => {
     {
       icon: Github,
       label: 'GitHub',
-      href: 'https://github.com/Adithya858B',
+      href: 'https://github.com/Adithya3588',
       color: 'hover:text-gray-600'
     },
     {
@@ -75,7 +83,7 @@ export const Contact = () => {
     {
       icon: Mail,
       label: 'Email',
-      href: 'mailto:adithyac110@gmail.com',
+      href: 'mailto:cadithya110@gmail.com',
       color: 'hover:text-red-600'
     }
   ];
@@ -248,28 +256,6 @@ export const Contact = () => {
                       </motion.div>
                     );
                   })}
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Photo Upload Section */}
-            <Card className="card-3d">
-              <CardHeader>
-                <CardTitle className="text-xl font-display">
-                  Portfolio Photos
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="text-center py-8">
-                  <div className="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-accent/20 to-primary/20 flex items-center justify-center mb-4">
-                    <ExternalLink className="w-8 h-8 text-muted-foreground" />
-                  </div>
-                  <p className="text-muted-foreground mb-4">
-                    Professional photos and project screenshots can be added to enhance the portfolio
-                  </p>
-                  <Button variant="outline" className="btn-3d">
-                    Upload Photos
-                  </Button>
                 </div>
               </CardContent>
             </Card>

@@ -15,8 +15,8 @@ export const Achievements = () => {
       color: "from-yellow-400 to-orange-500"
     },
     {
-      title: "Smart India Hackathon Finalist",
-      description: "Developed solution for soldiers and families",
+      title: "SKILL SANGAM HACKATHON FINALIST",
+      description: " A hackathon was organized by Sahyadri College of Engineering and Management, Mangalore, Karnataka, where our team developed a solution for military soldiers and their families. The solution provides a centralized platform to access essential amenities and services with ease.We built the project using React for the frontend and Firebase for authentication. Our platform was named “Sainik Sahayak.”",
       date: "Jun 2025",
       icon: Trophy,
       category: "Competition",
@@ -24,31 +24,31 @@ export const Achievements = () => {
     },
     {
       title: "Accenture Innovation Challenge",
-      description: "Recipient - Recognized for innovative project idea",
-      date: "Aug 2021",
+      description: "Recieved an cash award  - Recognized for innovative project idea",
+      date: "Aug 2023",
       icon: Lightbulb,
       category: "Recognition",
       color: "from-green-400 to-blue-500"
     },
     {
-      title: "Production Hackathon Techletics",
-      description: "Participated in Production Hackathon Techletics Competition - Line-follower bot race",
-      date: "Aug 2022",
+      title: "Technoxian International Technical Event",
+      description: "Participated in Technoxian an world robotics championship in which me and my team participated for fastest line follower event.",
+      date: "Aug 2024",
       icon: Trophy,
       category: "Competition",
       color: "from-purple-400 to-pink-500"
     },
     {
       title: "Samsung Solve for Tomorrow Hackathon",
-      description: "Contributed to social innovation in health sector",
+      description: "I participated in the Samsung Solve for Tomorrow 2025 Hackathon, where I designed and showcased HealthSphere, a comprehensive health and well-being platform. The project integrates an AI-powered symptom checker, health tracking, mental health support, and community-based health education to improve outcomes for individuals with chronic conditions while promoting preventive care through an engaging digital experience.",
       date: "May 2025",
       icon: Lightbulb,
       category: "Social Impact",
       color: "from-cyan-400 to-blue-500"
     },
     {
-      title: "Sahrdaya 2025 Hackathon",
-      description: "Built home automation system (Ajira, Mangalore)",
+      title: "Sankalp 2025 Hackathon organized by ajiet mangalore",
+      description: "Built home automation system which can be used to controll all elctronic device in an home through an web application",
       date: "Apr 2025",
       icon: Trophy,
       category: "Innovation",
@@ -74,8 +74,8 @@ export const Achievements = () => {
     {
       title: "NSS Volunteer",
       organization: "National Service Scheme",
-      description: "Completed 340+ hours of community service including underprivileged support",
-      period: "2021 - 2025",
+      description: "Completed 240+ hours of community service including underprivileged support",
+      period: "2021 - 2023",
       icon: Users
     }
   ];
@@ -139,6 +139,25 @@ export const Achievements = () => {
               </motion.div>
             );
           })}
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.7 }}
+          >
+            <Card className="card-3d overflow-hidden">
+              <div className="p-6">
+                <CardTitle className="text-xl font-display mb-2">
+                  Volunteered for Smart India Hackathon Grand Finale
+                </CardTitle>
+                <div className="text-muted-foreground mb-2">
+                  Sahyadri College of Engineering and Management, 2024
+                </div>
+                <p className="text-muted-foreground">
+                  Contributed as a volunteer for the national-level Smart India Hackathon Grand Finale, supporting event operations and participants.
+                </p>
+              </div>
+            </Card>
+          </motion.div>
         </div>
 
         {/* Organizations & Volunteering */}

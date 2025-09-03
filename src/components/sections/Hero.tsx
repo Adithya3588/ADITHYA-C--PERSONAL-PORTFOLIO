@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import { ArrowDown, Github, Linkedin, Mail, ExternalLink } from 'lucide-react';
 import { Scene3D } from '../3d/Scene3D';
 import { useState, useEffect } from 'react';
-import adithyaPhoto from '@/assets/adithya-photo.png';
+import adithyaPhoto from '@/assets/Screenshot_20250903-211716.Instagram.png';
 
 interface HeroProps {
   onSectionChange: (section: string) => void;
@@ -14,9 +14,9 @@ export const Hero = ({ onSectionChange }: HeroProps) => {
   const titles = [
     'Full Stack Developer',
     'React Specialist', 
-    'AI Enthusiast',
+    'JLPT N5 CERTIFIED',
     'Blazor Expert',
-    'Problem Solver',
+    'EX-INTERN @CHR SOLUTIONS',
     'Tech Innovator'
   ];
 
@@ -90,9 +90,7 @@ export const Hero = ({ onSectionChange }: HeroProps) => {
               transition={{ delay: 0.8 }}
               className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl"
             >
-              JLPT N5 Qualified • Blazor Enthusiast • Developing Robust Solutions
-              <br />
-              Specializing in React, Node.js, and cutting-edge web technologies.
+              
             </motion.p>
 
             <motion.div
@@ -129,7 +127,7 @@ export const Hero = ({ onSectionChange }: HeroProps) => {
                 variant="ghost"
                 size="icon"
                 className="btn-3d w-12 h-12 rounded-full"
-                onClick={() => window.open('https://github.com/Adithya858B', '_blank')}
+                onClick={() => window.open('https://github.com/Adithya3588', '_blank')}
               >
                 <Github className="w-6 h-6" />
               </Button>
@@ -147,7 +145,7 @@ export const Hero = ({ onSectionChange }: HeroProps) => {
                 variant="ghost"
                 size="icon"
                 className="btn-3d w-12 h-12 rounded-full"
-                onClick={() => window.open('mailto:adithyac110@gmail.com', '_blank')}
+                onClick={() => window.open('mailto:cadithya110@gmail.com', '_blank')}
               >
                 <Mail className="w-6 h-6" />
               </Button>

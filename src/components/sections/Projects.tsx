@@ -1,25 +1,18 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ExternalLink, Github, Calendar } from 'lucide-react';
+import WellGlimpseImg from '../../assets/Screenshot 2025-09-03 200708.png';
+import AmiverseImg from '../../assets/Screenshot 2025-09-03 202706.png';
+import WhisperWallImg from '../../assets/Screenshot 2025-09-03 203318.png';
+import AstraImg from '../../assets/Screenshot 2025-09-03 203851.png';
 
 export const Projects = () => {
+  const [showAll, setShowAll] = useState(false);
+
   const projects = [
-    {
-      title: "ASTRA (AI Powered Chatbot)",
-      period: "Jan 2025 - Feb 2025", 
-      description: "Astra is an innovative chatbot that leverages the power of artificial intelligence to provide users with a conversational interface. Built using the Gemini API, Astra's core functionality is driven by cutting-edge natural language processing (NLP) capabilities.",
-      technologies: ["Gemini API", "HTML5", "CSS", "JavaScript", "AI", "NLP"],
-      category: "AI Chatbot Application",
-      features: [
-        "Intelligent context-aware conversations",
-        "User-friendly sleek interface", 
-        "Gemini API integration for NLP",
-        "Dynamic functionality and interactivity",
-        "Precision in query responses"
-      ]
-    },
     {
       title: "Whisper Wall",
       period: "Jul 2025 - Aug 2025",
@@ -32,6 +25,20 @@ export const Projects = () => {
         "Unique 4-digit login system",
         "Real-time database integration",
         "AI chatbot integration"
+      ]
+    },
+    {
+      title: "Amiverse",
+      period: "Jul 2025 - Aug 2025",
+      description: "Created dual login system for both children with cognitive disabilities and parents with separate interfaces. Designed intuitive learning platform for children with cognitive abilities. Implemented Firebase real-time database and integrated Google Voice API.",
+      technologies: ["React", "Node.js", "Firebase", "Google Voice API", "Vercel"],
+      category: "Inclusive Learning Platform",
+      features: [
+        "Dual login system for families",
+        "Cognitive disabilities support",
+        "Intuitive learning interface",
+        "Voice integration",
+        "Real-time progress tracking"
       ]
     },
     {
@@ -49,20 +56,23 @@ export const Projects = () => {
       ]
     },
     {
-      title: "Amiverse",
-      period: "Jul 2025 - Aug 2025",
-      description: "Created dual login system for both children with cognitive disabilities and parents with separate interfaces. Designed intuitive learning platform for children with cognitive abilities. Implemented Firebase real-time database and integrated Google Voice API.",
-      technologies: ["React", "Node.js", "Firebase", "Google Voice API", "Vercel"],
-      category: "Inclusive Learning Platform",
+      title: "ASTRA (AI Powered Chatbot)",
+      period: "Jan 2025 - Feb 2025", 
+      description: "Astra is an innovative chatbot that leverages the power of artificial intelligence to provide users with a conversational interface. Built using the Gemini API, Astra's core functionality is driven by cutting-edge natural language processing (NLP) capabilities.",
+      technologies: ["Gemini API", "HTML5", "CSS", "JavaScript", "AI", "NLP"],
+      category: "AI Chatbot Application",
       features: [
-        "Dual login system for families",
-        "Cognitive disabilities support",
-        "Intuitive learning interface",
-        "Voice integration",
-        "Real-time progress tracking"
+        "Intelligent context-aware conversations",
+        "User-friendly sleek interface", 
+        "Gemini API integration for NLP",
+        "Dynamic functionality and interactivity",
+        "Precision in query responses"
       ]
     }
   ];
+
+  // Show only first 3 if showAll is false
+  const visibleProjects = showAll ? projects : projects.slice(0, 3);
 
   return (
     <section id="projects" className="py-20 relative">
@@ -83,7 +93,7 @@ export const Projects = () => {
         </motion.div>
 
         <div className="grid gap-12">
-          {projects.map((project, index) => (
+          {visibleProjects.map((project, index) => (
             <motion.div
               key={project.title}
               initial={{ opacity: 0, y: 50 }}
@@ -144,14 +154,106 @@ export const Projects = () => {
                     </div>
 
                     <div className="flex gap-4">
-                      <Button className="btn-3d glow-hover">
-                        <ExternalLink className="w-4 h-4 mr-2" />
-                        Live Demo
-                      </Button>
-                      <Button variant="outline" className="btn-3d">
-                        <Github className="w-4 h-4 mr-2" />
-                        Source Code
-                      </Button>
+                      {project.title === "WellGlimpse" ? (
+                        <>
+                          <Button
+                            asChild
+                            className="btn-3d glow-hover"
+                          >
+                            <a href="https://wellglimpse.vercel.app" target="_blank" rel="noopener noreferrer">
+                              <ExternalLink className="w-4 h-4 mr-2" />
+                              Live Demo
+                            </a>
+                          </Button>
+                          <Button
+                            asChild
+                            variant="outline"
+                            className="btn-3d"
+                          >
+                            <a href="https://github.com/Adithya3588" target="_blank" rel="noopener noreferrer">
+                              <Github className="w-4 h-4 mr-2" />
+                              Source Code
+                            </a>
+                          </Button>
+                        </>
+                      ) : project.title === "Whisper Wall" ? (
+                        <>
+                          <Button
+                            asChild
+                            className="btn-3d glow-hover"
+                          >
+                            <a href="https://drive.google.com/file/d/1oZEcj0oZ8b_VGMgX-hFYcspe9cKlfPdw/view" target="_blank" rel="noopener noreferrer">
+                              <ExternalLink className="w-4 h-4 mr-2" />
+                              View Project Report
+                            </a>
+                          </Button>
+                          <Button
+                            asChild
+                            variant="outline"
+                            className="btn-3d"
+                          >
+                            <a href="https://github.com/Adithya3588" target="_blank" rel="noopener noreferrer">
+                              <Github className="w-4 h-4 mr-2" />
+                              Source Code
+                            </a>
+                          </Button>
+                        </>
+                      ) : project.title === "Amiverse" ? (
+                        <>
+                          <Button
+                            asChild
+                            className="btn-3d glow-hover"
+                          >
+                            <a href="https://amiverse-6jf6.vercel.app/" target="_blank" rel="noopener noreferrer">
+                              <ExternalLink className="w-4 h-4 mr-2" />
+                              Live Demo
+                            </a>
+                          </Button>
+                          <Button
+                            asChild
+                            variant="outline"
+                            className="btn-3d"
+                          >
+                            <a href="https://github.com/Adithya3588" target="_blank" rel="noopener noreferrer">
+                              <Github className="w-4 h-4 mr-2" />
+                              Source Code
+                            </a>
+                          </Button>
+                        </>
+                      ) : project.title === "ASTRA (AI Powered Chatbot)" ? (
+                        <>
+                          <Button
+                            asChild
+                            className="btn-3d glow-hover"
+                          >
+                            <a href="https://www.linkedin.com/posts/adithya-c-871173289_astra-aichatbot-teamwork-activity-7298737865079824384-olk4?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAEX4LBUBtA1Vq1XDI8m3OKOVLCBI4e59Ezk" target="_blank" rel="noopener noreferrer">
+                              <ExternalLink className="w-4 h-4 mr-2" />
+                              Live Demo
+                            </a>
+                          </Button>
+                          <Button
+                            asChild
+                            variant="outline"
+                            className="btn-3d"
+                          >
+                            <a href="https://github.com/Adithya3588" target="_blank" rel="noopener noreferrer">
+                              <Github className="w-4 h-4 mr-2" />
+                              Source Code
+                            </a>
+                          </Button>
+                        </>
+                      ) : (
+                        <>
+                          <Button className="btn-3d glow-hover">
+                            <ExternalLink className="w-4 h-4 mr-2" />
+                            Live Demo
+                          </Button>
+                          <Button variant="outline" className="btn-3d">
+                            <Github className="w-4 h-4 mr-2" />
+                            Source Code
+                          </Button>
+                        </>
+                      )}
                     </div>
                   </div>
 
@@ -163,12 +265,42 @@ export const Projects = () => {
                       transition={{ duration: 0.3 }}
                     >
                       <div className="w-full h-64 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 card-3d flex items-center justify-center">
-                        <div className="text-6xl opacity-50">
-                          {index === 0 && "🤖"}
-                          {index === 1 && "💬"}
-                          {index === 2 && "🏥"}
-                          {index === 3 && "🎓"}
-                        </div>
+                        {project.title === "WellGlimpse" ? (
+                          <img
+                            src={WellGlimpseImg}
+                            alt="WellGlimpse Preview"
+                            className="object-cover w-full h-full rounded-lg"
+                            style={{ maxHeight: '16rem', maxWidth: '100%' }}
+                          />
+                        ) : project.title === "Amiverse" ? (
+                          <img
+                            src={AmiverseImg}
+                            alt="Amiverse Preview"
+                            className="object-cover w-full h-full rounded-lg"
+                            style={{ maxHeight: '16rem', maxWidth: '100%' }}
+                          />
+                        ) : project.title === "Whisper Wall" ? (
+                          <img
+                            src={WhisperWallImg}
+                            alt="Whisper Wall Preview"
+                            className="object-cover w-full h-full rounded-lg"
+                            style={{ maxHeight: '16rem', maxWidth: '100%' }}
+                          />
+                        ) : project.title === "ASTRA (AI Powered Chatbot)" ? (
+                          <img
+                            src={AstraImg}
+                            alt="Astra Preview"
+                            className="object-cover w-full h-full rounded-lg"
+                            style={{ maxHeight: '16rem', maxWidth: '100%' }}
+                          />
+                        ) : (
+                          <div className="text-6xl opacity-50">
+                            {index === 0 && "🤖"}
+                            {index === 1 && "💬"}
+                            {index === 2 && "🏥"}
+                            {index === 3 && "🎓"}
+                          </div>
+                        )}
                       </div>
                       
                       {/* Floating Tech Icons */}
@@ -194,6 +326,18 @@ export const Projects = () => {
             </motion.div>
           ))}
         </div>
+
+        {/* View More / View Less Button */}
+        {projects.length > 3 && (
+          <div className="text-center mt-12">
+            <Button
+              onClick={() => setShowAll(!showAll)}
+              className="btn-3d glow-hover"
+            >
+              {showAll ? "View Less Projects" : "View More Projects"}
+            </Button>
+          </div>
+        )}
       </div>
     </section>
   );

@@ -58,8 +58,13 @@ export const About = () => {
             About Me
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            A passionate Full Stack Developer from Kannur, Kerala, with expertise in modern web technologies 
-            and a proven track record of building innovative solutions.
+           Im a dedicated Computer Science undergraduate at Sahyadri College of Engineering & Management, expected to graduate in May 2027. As a Project Intern at CHR Solutions, Adithya contributed to the development of client-side web applications using Blazor and WebAssembly, focusing on delivering fast, scalable, and maintainable solutions tailored to real-world needs.
+With hands-on experience in technologies such as Flask, Socket.io, and Firebase, Adithya is passionate about exploring cutting-edge web frameworks and advancing modern development practices. Their multilingual proficiency in Malayalam, English, and Hindi supports effective communication and collaboration across diverse teams.
+Demonstrating a global mindset, Adithya successfully passed the JLPT N5 exam with a score of 117/180 on July 6, 2025, reflecting a growing interest in cross-cultural engagement and international collaboration.
+Driven by curiosity and a commitment to innovation, Adithya continues to deepen their expertise in emerging technologies, aiming to build inclusive, high-impact solutions that shape the future of web development.
+
+
+
           </p>
         </motion.div>
 
