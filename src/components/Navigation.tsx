@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
-import { Home, User, Briefcase, Award, Phone, Download, Moon, Sun } from 'lucide-react';
+import { Home, User, Briefcase, Award, Phone, Download, Moon, Sun, Menu } from 'lucide-react';
 import resumePDF from '../assets/my_resume (2).pdf';
 
 interface NavigationProps {
@@ -12,6 +12,7 @@ interface NavigationProps {
 export const Navigation = ({ activeSection, onSectionChange }: NavigationProps) => {
   const [isDark, setIsDark] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -60,8 +61,17 @@ export const Navigation = ({ activeSection, onSectionChange }: NavigationProps) 
         isScrolled ? 'bg-background/80 backdrop-blur-md shadow-soft' : 'bg-transparent'
       }`}
     >
-      <div className="container mx-auto px-4 py-4">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          {/* Hamburger menu for mobile */}
+          <Button
+            variant="ghost"
+            size="icon"
+            className="lg:hidden btn-3d"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          >
+            <Menu className="w-6 h-6" />
+          </Button>
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
@@ -69,63 +79,87 @@ export const Navigation = ({ activeSection, onSectionChange }: NavigationProps) 
           >
             Adithya C
           </motion.div>
+        </div>
 
-          <div className="hidden lg:flex items-center space-x-1">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              return (
-                <Button
-                  key={item.id}
-                  variant={activeSection === item.id ? 'default' : 'ghost'}
-                  size="sm"
-                  onClick={() => handleNavClick(item.id)}
-                  className="btn-3d flex items-center gap-2 text-sm"
-                >
-                  <Icon className="w-4 h-4" />
-                  <span className="hidden xl:inline">{item.label}</span>
-                </Button>
-              );
-            })}
-          </div>
+        <div className="hidden lg:flex items-center space-x-1">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            return (
+              <Button
+                key={item.id}
+                variant={activeSection === item.id ? 'default' : 'ghost'}
+                size="sm"
+                onClick={() => handleNavClick(item.id)}
+                className="btn-3d flex items-center gap-2 text-sm"
+              >
+                <Icon className="w-4 h-4" />
+                <span className="hidden xl:inline">{item.label}</span>
+              </Button>
+            );
+          })}
+        </div>
 
-          <div className="flex lg:hidden items-center space-x-1 overflow-x-auto">
-            {navItems.slice(0, 4).map((item) => {
-              const Icon = item.icon;
-              return (
-                <Button
-                  key={item.id}
-                  variant={activeSection === item.id ? 'default' : 'ghost'}
-                  size="sm"
-                  onClick={() => handleNavClick(item.id)}
-                  className="btn-3d flex-shrink-0"
-                >
-                  <Icon className="w-4 h-4" />
-                </Button>
-              );
-            })}
-          </div>
+        <div className="flex lg:hidden items-center space-x-1 overflow-x-auto">
+          {navItems.slice(0, 4).map((item) => {
+            const Icon = item.icon;
+            return (
+              <Button
+                key={item.id}
+                variant={activeSection === item.id ? 'default' : 'ghost'}
+                size="sm"
+                onClick={() => handleNavClick(item.id)}
+                className="btn-3d flex-shrink-0"
+              >
+                <Icon className="w-4 h-4" />
+              </Button>
+            );
+          })}
+        </div>
 
-          <div className="flex items-center gap-1 sm:gap-2">
-            <Button
-              onClick={downloadResume}
-              className="btn-3d glow-hover text-xs sm:text-sm"
-              size="sm"
-            >
-              <Download className="w-4 h-4 sm:mr-2" />
-              <span className="hidden sm:inline">Resume</span>
-            </Button>
-            
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={toggleTheme}
-              className="btn-3d"
-            >
-              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </Button>
-          </div>
+        <div className="flex items-center gap-1 sm:gap-2">
+          <Button
+            onClick={downloadResume}
+            className="btn-3d glow-hover text-xs sm:text-sm"
+            size="sm"
+          >
+            <Download className="w-4 h-4 sm:mr-2" />
+            <span className="hidden sm:inline">Resume</span>
+          </Button>
+          
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={toggleTheme}
+            className="btn-3d"
+          >
+            {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </Button>
         </div>
       </div>
+
+      {/* Mobile menu overlay */}
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 bg-background/90 z-50 flex flex-col items-start p-8">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            return (
+              <Button
+                key={item.id}
+                variant={activeSection === item.id ? 'default' : 'ghost'}
+                size="lg"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  handleNavClick(item.id);
+                }}
+                className="btn-3d flex items-center gap-3 text-lg w-full mb-4"
+              >
+                <Icon className="w-6 h-6" />
+                {item.label}
+              </Button>
+            );
+          })}
+        </div>
+      )}
     </motion.nav>
   );
 };
